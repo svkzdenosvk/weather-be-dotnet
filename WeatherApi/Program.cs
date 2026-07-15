@@ -7,6 +7,7 @@ using WeatherApi.Services;
 using Npgsql;
 using Npgsql.NameTranslation;
 using System.IdentityModel.Tokens.Jwt;
+using System.Text.Json.Serialization;
 
 // switch off automatic mapping of inbound claim names
 JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
@@ -63,7 +64,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 // ─── Controllers + Swagger ───────────────────────────────
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+ .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
