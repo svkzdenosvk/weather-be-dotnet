@@ -6,6 +6,10 @@ using WeatherApi.Models;
 using WeatherApi.Services;
 using Npgsql;
 using Npgsql.NameTranslation;
+using System.IdentityModel.Tokens.Jwt;
+
+// switch off automatic mapping of inbound claim names
+JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
 
 var builder = WebApplication.CreateBuilder(args);
 
